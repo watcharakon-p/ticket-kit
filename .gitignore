@@ -1,0 +1,14 @@
+# Runtime user-local configuration written by /ticket-setup
+rules/ticket-config.md
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*

@@ -1,0 +1,43 @@
+---
+name: ticket-create
+description: Create dev-ready tickets from requirements, bug reports, or code investigation. Enforces R1-R8 quality gates, clarifies gaps, previews fields and Markdown before approval, and publishes through the configured adapter (YouTrack, custom-mcp, or markdown-only). Use for /ticket-create or when drafting/opening tickets.
+---
+
+# Ticket Create
+
+Draft dev-ready tickets using [canonical-ticket.md](../../core/canonical-ticket.md) and [quality-criteria.md](../../core/quality-criteria.md), then publish through the active adapter. Respond and draft in the user's language.
+
+## Workflow
+
+### 1. Load context and adapter
+1. Check `../../rules/ticket-config.md` to determine the active adapter (`youtrack`, `custom-mcp`, or `markdown-only`).
+   - If missing, mention `/ticket-setup` once and ask via `ask_question` whether to run `/ticket-setup` now or continue with `markdown-only`.
+2. Check if `.agents/ticket-profile.md` exists in the active workspace; if so, apply its hierarchy, naming, field, and queue overrides.
+3. Read [canonical-ticket.md](../../core/canonical-ticket.md), [quality-criteria.md](../../core/quality-criteria.md), and the active adapter file ([adapters/README.md](../../adapters/README.md)).
+
+### 2. Investigate before drafting
+- **Codebase (if present):** Read relevant files from the clean base branch before drafting. Record the evidence level (for example, `code read` vs `live UI reproduced`). Never guess symbols, API parameters, or root causes.
+- **Tracker (if adapter supports search):** Run the adapter's `Discover` step on unfamiliar projects, search for duplicate or sibling tickets, read recent comments, and identify candidate parent tickets.
+
+### 3. Clarify missing requirements once
+- If scope, target kind, parent, or critical rules are missing or ambiguous, ask **one** consolidated `ask_question` (at most 3-4 questions).
+- If the prompt times out or receives no answer, do not guess and do not create anything; summarize options as text and wait.
+- Never invent missing formulas, copy, permissions, or data sources. Track non-blocking unknowns as `[TBD: ask <owner>]` (or localized equivalent).
+
+### 4. Draft and self-check (R1-R8 + Queue Gate)
+1. Pick the matching template in [canonical-ticket.md](../../core/canonical-ticket.md) (`epic`, `story`, `change`, `task`, `subtask`, `bug`).
+2. Keep Objective, Scope, and Acceptance Criteria in plain language; isolate file paths, functions, and root causes in `Technical Notes for Dev` (only on `task`, `subtask`, `bug`, `change`).
+3. Evaluate the draft against the 3-line litmus test and R1-R8 in [quality-criteria.md](../../core/quality-criteria.md).
+4. **Enforce the Queue Gate (R4):** If blocking open questions remain, **do not** target a Ready/Open Dev queue. Offer two paths in the preview: (a) answer blockers before creating, or (b) create in the Clarify/Draft/BA queue waiting for answers.
+
+### 5. Preview and get approval
+- Show the complete 3-part preview in chat:
+  1. 3-column Field Table (`Field | Value | Notes`)
+  2. Copy-ready Markdown Description code block
+  3. 1-line R1-R8 verdict + any `[TBD]` blockers
+- For external adapters (`youtrack`, `custom-mcp`), ask for explicit approval via `ask_question` in the same turn before writing. If the user asks to change ticket structure, count, or scope, show the updated preview and ask for button approval again.
+- For `markdown-only`, present the complete draft (ask confirmation only if saving to a file).
+
+### 6. Publish and read back
+- Execute the active adapter's `Write` steps (parent first -> tags -> children -> links) and immediately run its `Readback` step.
+- Report verified ticket IDs, links, tags, and any unsupported manual follow-ups.
