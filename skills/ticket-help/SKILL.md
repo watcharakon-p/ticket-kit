@@ -10,25 +10,26 @@ Answer questions about `ticket-kit`, hand the user one ready-to-send example pro
 
 ## Check Current State
 
-Check whether `../../rules/ticket-config.md` exists:
-- If missing, mention once that `/ticket-setup` has not run yet (so `markdown-only` is the fallback until configured) and include `/ticket-setup` as an option.
+Read [../../rules/AGENTS.md](../../rules/AGENTS.md) if it is not already in context, and check whether the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path` announced at session start: `${CLAUDE_PLUGIN_DATA}/ticket-config.md` / `~/.claude/ticket-kit/ticket-config.md`) exists:
+- If missing, mention once that `/ticket-setup` (or `/ticket-kit:ticket-setup` in Claude Code) has not run yet (so `markdown-only` is the fallback until configured) and include setup as an option.
 
 ## Command & Concept Map
 
-| User Wants To | Command / Doc |
-| --- | --- |
-| Connect YouTrack, a custom MCP/API tool, or switch adapters | `/ticket-setup` ([adapters/README.md](../../adapters/README.md)) |
-| Create a new dev-ready ticket (story, change, task, or bug) | `/ticket-create` ([core/canonical-ticket.md](../../core/canonical-ticket.md)) |
-| Check whether a draft, ticket ID, or queue is dev-ready (R1-R8) | `/ticket-review` ([core/quality-criteria.md](../../core/quality-criteria.md)) |
-| Split a large story or break work into `[API]` and `[Front]` tasks | `/ticket-split` |
-| Customize rules for one project without changing the plugin | Copy [core/ticket-profile.template.md](../../core/ticket-profile.template.md) to `.agents/ticket-profile.md` |
-| Add support for another tracker (e.g., Jira, Linear) | Add one file under `adapters/` per [adapters/README.md](../../adapters/README.md) |
+| User Wants To | Antigravity | Claude Code | Doc |
+| --- | --- | --- | --- |
+| Connect YouTrack, a custom MCP/API tool, or switch adapters | `/ticket-setup` | `/ticket-kit:ticket-setup` | [adapters/README.md](../../adapters/README.md) |
+| Create a new dev-ready ticket (story, change, task, or bug) | `/ticket-create` | `/ticket-kit:ticket-create` | [core/canonical-ticket.md](../../core/canonical-ticket.md) |
+| Check whether a draft, ticket ID, or queue is dev-ready (R1-R8) | `/ticket-review` | `/ticket-kit:ticket-review` | [core/quality-criteria.md](../../core/quality-criteria.md) |
+| Split a large story or break work into `[API]` and `[Front]` tasks | `/ticket-split` | `/ticket-kit:ticket-split` | — |
+| View command help and examples | `/ticket-help` | `/ticket-kit:ticket-help` | [README.md](../../README.md) |
+| Customize rules for one project without changing the plugin | Copy [core/ticket-profile.template.md](../../core/ticket-profile.template.md) to `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`) | Same | — |
+| Add support for another tracker (e.g., Jira, Linear) | Add one file under `adapters/` | Same | [adapters/README.md](../../adapters/README.md) |
 
 ## How the 3 Layers Work Together
 
 1. **Core (`core/`):** Owns ticket quality (R1-R8, INVEST, language separation, templates) regardless of tool.
 2. **Tool Adapters (`adapters/`):** Translate canonical tickets to YouTrack, a custom MCP/API, or Markdown.
-3. **Project Profile (`.agents/ticket-profile.md`):** Optional 1-page workspace file for project keys, naming prefixes, team fields, and queue states.
+3. **Project Profile (`.agents/ticket-profile.md` or `.claude/ticket-profile.md`):** Optional 1-page workspace file for project keys, naming prefixes, team fields, and queue states.
 
 ## Reply Format
 

@@ -10,15 +10,16 @@ Review tickets against [quality-criteria.md](../../core/quality-criteria.md) (3-
 ## Supported Inputs
 
 1. **Draft text pasted in chat** — review directly without calling an adapter.
-2. **Single live ticket ID** — fetch the ticket and recent comments through the active adapter (`../../rules/ticket-config.md` + `../../adapters/`).
+2. **Single live ticket ID** — fetch the ticket and recent comments through the active adapter (per the active user config file + `../../adapters/`).
 3. **Queue / search query** — search tickets through the active adapter (paginating completely when counting or auditing a queue).
 
 ## Workflow
 
 ### 1. Load criteria and context
+- Read [../../rules/AGENTS.md](../../rules/AGENTS.md) if it is not already in context.
 - Read [quality-criteria.md](../../core/quality-criteria.md) and [canonical-ticket.md](../../core/canonical-ticket.md).
-- If `.agents/ticket-profile.md` exists in the workspace, apply its hierarchy, naming, and queue definitions.
-- If inspecting live tickets, load `../../rules/ticket-config.md` and the active adapter's readback/search rules.
+- If `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`) exists in the workspace, apply its hierarchy, naming, and queue definitions.
+- If inspecting live tickets, load the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path` announced at session start: `${CLAUDE_PLUGIN_DATA}/ticket-config.md` / `~/.claude/ticket-kit/ticket-config.md`) and the active adapter's readback/search rules.
 
 ### 2. Inspect ticket data
 - Fetch full description, fields, links, tags, and comments (`recentComments`).
@@ -38,4 +39,4 @@ Review tickets against [quality-criteria.md](../../core/quality-criteria.md) (3-
   - Compact table (`Ticket ID | Kind | Verdict | Primary Gaps`) + exact count of tickets reviewed and any remaining unread items.
 
 ### 5. Optional live update (approval required)
-- Never post review comments, edit descriptions, or transition ticket state (`Clarify` / `Open`) without showing the exact comment/changes in chat and receiving explicit `ask_question` approval first.
+- Never post review comments, edit descriptions, or transition ticket state (`Clarify` / `Open`) without showing the exact comment/changes in chat and receiving explicit `ask_question` / `AskUserQuestion` approval (or explicit plain-text confirmation if neither tool is available) first.

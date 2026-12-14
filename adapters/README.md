@@ -6,8 +6,8 @@ Adapters isolate tracker-specific APIs, schemas, and quirks from `core/`. Every 
 
 1. **Discover:** Inspect available projects, field schemas, and valid enum values from the live tool (never guess field names or enums).
 2. **Map:** Translate Canonical Ticket (`kind`, `relations`, fields) into target tool fields using:
-   - `Project Profile (.agents/ticket-profile.md)` > `User Config (rules/ticket-config.md)` > Adapter defaults.
-3. **Preview & Approve:** Present the 2-part preview (Field Table + Markdown Body + R1-R8 verdict) in chat and obtain explicit `ask_question` confirmation before any write.
+   - `Project Profile (.agents/ticket-profile.md or .claude/ticket-profile.md)` > `User Config (rules/ticket-config.md in Antigravity; ${CLAUDE_PLUGIN_DATA}/ticket-config.md or ~/.claude/ticket-kit/ticket-config.md in Claude Code)` > Adapter defaults.
+3. **Preview & Approve:** Present the 2-part preview (Field Table + Markdown Body + R1-R8 verdict) in chat and obtain explicit `ask_question` / `AskUserQuestion` confirmation (or explicit plain-text confirmation if neither tool is available) before any write.
 4. **Write:** Execute create, update, tag, and link operations using only sanctioned MCP/API/CLI tools.
 5. **Readback:** Fetch the written ticket(s) immediately to verify fields, tags, links, dates, and automated bot comments.
 

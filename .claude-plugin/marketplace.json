@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ticket-kit",
+  "description": "Universal ticket-crafting plugin with R1-R8 quality gates and pluggable tracker adapters.",
+  "owner": {
+    "name": "ticket-kit"
+  },
+  "plugins": [
+    {
+      "name": "ticket-kit",
+      "source": "./",
+      "description": "Universal ticket-crafting plugin: write dev-ready tickets with R1-R8 quality gates and publish through pluggable adapters (YouTrack, custom MCP/API, or Markdown).",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Adapter for YouTrack MCP servers (`find_projects`, `get_issue_fields_schema`, `s
 
 ## 1. Detect
 
-Match any connected MCP server exposing `get_issue_fields_schema` and `create_issue`. If multiple YouTrack instances exist, ask which instance is default during `/ticket-setup` and record it in `rules/ticket-config.md`.
+Match any connected MCP server exposing `get_issue_fields_schema` and `create_issue` (including host-prefixed names such as `mcp__<server>__get_issue_fields_schema` and `mcp__<server>__create_issue` in Claude Code). If multiple YouTrack instances exist, ask which instance is default during `/ticket-setup` (or `/ticket-kit:ticket-setup`) and record it in the active user config file.
 
 ## 2. Discover
 
@@ -37,7 +37,7 @@ Before drafting or mapping fields for an unfamiliar project:
 - **Tags:** `create_issue` does not accept tags. Call `manage_issue_tags` (`issueId`, `tag`, `operation: "add"`) one tag at a time after creation. `manage_issue_tags` cannot create new tags; if a tag does not exist yet, skip it and inform the user once.
 - **Link preservation:** When calling `link_issues`, pass the newly created ticket as `targetIssueId` and the existing ticket as `issueToLinkId`. Never alter existing parent-side links without explicit instruction.
 - **Parallel calls:** Invoke one `tool_call` per ticket (do not pack multiple items into a single array payload). For parallel `create_issue` batches, verify `summary <-> issueId` mapping via `search_issues` before tagging or linking.
-- **Date offset check:** Some YouTrack MCP setups shift date fields by `-1` day on write. On the first date write in a project, read back via `get_issue` immediately; if shifted, apply `+1` day offset and record that setting in `rules/ticket-config.md` or `.agents/ticket-profile.md`.
+- **Date offset check:** Some YouTrack MCP setups shift date fields by `-1` day on write. On the first date write in a project, read back via `get_issue` immediately; if shifted, apply `+1` day offset and record that setting in the active user config file or project profile (`.agents/ticket-profile.md` / `.claude/ticket-profile.md`).
 - **Single-enum null restriction:** Some single-enum fields reject `null` or empty strings on `update_issue` (use `change_issue_assignee` without `assigneeLogin` to unassign, or update via UI).
 
 ## 5. Readback

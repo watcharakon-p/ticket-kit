@@ -23,7 +23,7 @@ bug (links back to related story or epic)
 | `subtask` | Dev | Small slice of a `task` (<= 1 day; parent must be `task`) | No |
 | `bug` | QA / Dev / User | Repro steps, actual vs expected (cite AC), evidence | No |
 
-Project Profiles (`.agents/ticket-profile.md`) may override hierarchy depth (for example, 3-layer `module -> menu -> task`) while keeping R1-R8 intact.
+Project Profiles (`.agents/ticket-profile.md` or `.claude/ticket-profile.md`) may override hierarchy depth (for example, 3-layer `module -> menu -> task`) while keeping R1-R8 intact.
 
 ## Semantic Relations
 

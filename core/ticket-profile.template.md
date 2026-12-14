@@ -1,6 +1,6 @@
 # Project Ticket Profile
 
-Copy this file to `<workspace>/.agents/ticket-profile.md` (or let `/ticket-setup` generate it) to customize `ticket-kit` for this project without modifying the shared plugin.
+Copy this file to `<workspace>/.agents/ticket-profile.md` (or `<workspace>/.claude/ticket-profile.md`, or let `/ticket-setup` / `/ticket-kit:ticket-setup` generate it) to customize `ticket-kit` for this project without modifying the shared plugin.
 
 ## 1. Tool & Target
 - **Adapter:** `youtrack` | `custom-mcp` | `markdown-only`
