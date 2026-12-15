@@ -14,6 +14,7 @@ Universal ticket-crafting plugin for **Antigravity** and **Claude Code**. Draft 
 3. **Project Profile (`<workspace>/.agents/ticket-profile.md` or `<workspace>/.claude/ticket-profile.md`):** Optional 1-page per-project file generated from [ticket-profile.template.md](core/ticket-profile.template.md) for team hierarchy, naming prefixes, custom fields, and domain links.
 
 Precedence: `Project Profile > User Config > Tool Adapter > Core` (R1-R8 quality gates and pre-action approval are never overridden):
+
 - **User Config in Antigravity:** `rules/ticket-config.md` (inside the plugin directory)
 - **User Config in Claude Code:** `${CLAUDE_PLUGIN_DATA}/ticket-config.md` (or `~/.claude/ticket-kit/ticket-config.md` fallback), loaded automatically on `SessionStart` via [hooks/session-start.sh](hooks/session-start.sh)
 
@@ -41,14 +42,14 @@ Precedence: `Project Profile > User Config > Tool Adapter > Core` (R1-R8 quality
 
 ## Commands
 
-| Antigravity | Claude Code | Purpose |
-| --- | --- | --- |
-| `/ticket-setup` | `/ticket-kit:ticket-setup` | Detect connected MCP tools, pick a default adapter, discover schema, and optionally initialize `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`). |
-| `/ticket-adapter` | `/ticket-kit:ticket-adapter` | View, add, edit, disable/enable, or delete adapters (both definitions and user config). |
-| `/ticket-create` | `/ticket-kit:ticket-create` | Investigate context/code, clarify gaps, draft a Canonical Ticket checked against R1-R8, preview, approve, and publish. |
-| `/ticket-review` | `/ticket-kit:ticket-review` | Audit a pasted draft, live ticket ID, or ticket queue against R1-R8 and INVEST with concrete fixes. |
-| `/ticket-split` | `/ticket-kit:ticket-split` | Break oversized epics/stories vertically or split multi-owner work into `[API]` / `[Front]` tasks with dependency links. |
-| `/ticket-help` | `/ticket-kit:ticket-help` | Explain commands, layering, and adapter options with copyable prompt examples. |
+| Antigravity       | Claude Code                  | Purpose                                                                                                                                                      |
+| ----------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/ticket-setup`   | `/ticket-kit:ticket-setup`   | Detect connected MCP tools, pick a default adapter, discover schema, and optionally initialize `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`). |
+| `/ticket-adapter` | `/ticket-kit:ticket-adapter` | View, add, edit, disable/enable, or delete adapters (both definitions and user config).                                                                      |
+| `/ticket-create`  | `/ticket-kit:ticket-create`  | Investigate context/code, clarify gaps, draft a Canonical Ticket checked against R1-R8, preview, approve, and publish.                                       |
+| `/ticket-review`  | `/ticket-kit:ticket-review`  | Audit a pasted draft, live ticket ID, or ticket queue against R1-R8 and INVEST with concrete fixes.                                                          |
+| `/ticket-split`   | `/ticket-kit:ticket-split`   | Break oversized epics/stories vertically or split multi-owner work into `[API]` / `[Front]` tasks with dependency links.                                     |
+| `/ticket-help`    | `/ticket-kit:ticket-help`    | Explain commands, layering, and adapter options with copyable prompt examples.                                                                               |
 
 ## Creating Tickets Without a Codebase
 
@@ -67,12 +68,19 @@ Prompts work in any language (such as English or Thai; use `/ticket-kit:ticket-c
   /ticket-create Add an Export Excel button on the Order List filtered by date range, supporting up to 10,000 rows; when no orders match, disable the button and show "No orders to export".
   ```
 - **From Spec / Mockup / Figma:**
+
   ```text
   /ticket-create --no-codebase Draft a dev-ready story from ./specs/order-export.md and this Figma link (https://figma.com/file/...). Clarify any missing error/empty states before publishing.
+
+  /ticket-create อยากเพิ่มปุ่ม Export Excel ที่หน้ารายการคำสั่งซื้อ กรองตามช่วงวันที่ได้ รองรับสูงสุด 10,000 แถว ถ้าไม่มีข้อมูลให้ปิดปุ่มและขึ้นข้อความ "ไม่มีรายการให้ส่งออก"
   ```
+
 - **Bug Report (UI / UAT):**
+
   ```text
   /ticket-create Bug on UAT (Chrome): open Leave Approval -> click Approve on a request with a PDF attachment -> page stays stuck on loading instead of approving and showing a confirmation toast.
+
+  /ticket-create อยากเพิ่มปุ่ม Export Excel ที่หน้ารายการคำสั่งซื้อ กรองตามช่วงวันที่ได้ รองรับสูงสุด 10,000 แถว ถ้าไม่มีข้อมูลให้ปิดปุ่มและขึ้นข้อความ "ไม่มีรายการให้ส่งออก"
   ```
 
 ## Managing & Adding Adapters
