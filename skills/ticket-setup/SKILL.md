@@ -17,20 +17,21 @@ Use the host's interactive question tool (`ask_question` in Antigravity, `AskUse
 ### 1. Detect connected tools and existing config
 
 1. Read [../../rules/AGENTS.md](../../rules/AGENTS.md) if it is not already in context.
-2. Inspect the MCP servers and ticket-related tools currently loaded in this session (in Claude Code, MCP tool names appear as `mcp__<server>__<tool>`):
+2. Discover available adapters from both bundled `../../adapters/*.md` (excluding `README.md` and `adapter.template.md`) and user-custom adapters (`~/.gemini/config/ticket-kit/adapters/*.md` in Antigravity, or the Claude Code `User adapters dir` announced at session start; user-custom overrides bundled on name match).
+3. Inspect the MCP servers and ticket-related tools currently loaded in this session (in Claude Code, MCP tool names appear as `mcp__<server>__<tool>`):
    - Servers exposing `get_issue_fields_schema` + `create_issue` (or `mcp__<server>__get_issue_fields_schema` + `mcp__<server>__create_issue`) match the `youtrack` adapter.
-   - Other ticket/issue MCP servers, CLI wrappers, or documented API tools match `custom-mcp`.
+   - Other ticket/issue MCP servers, CLI wrappers, or documented API tools match `custom-mcp` (or a matching user-custom adapter).
    - If none are connected, `markdown-only` is still available.
-3. Check whether the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path`) or workspace `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`) already exists and summarize current settings if found.
+4. Check whether the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path`) or workspace `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`) already exists, read any existing `## Adapter Registry` statuses (`enabled` / `disabled`), and summarize current settings if found.
 
 ### 2. Select default adapter and server (`ask_question` / `AskUserQuestion`)
 
 Present what was detected first, then ask via `ask_question` / `AskUserQuestion` (or plain-text options if unavailable):
-- **Detected MCP server(s)** as recommended choices (for example, `youtrack (<server-name>)`)
+- **Detected enabled adapter(s) / MCP server(s)** as recommended choices (for example, `youtrack (<server-name>)` or a matching user-custom adapter)
 - **Custom MCP / API / CLI** (`custom-mcp`)
 - **Markdown only (no external tracker)** (`markdown-only`)
 
-If multiple matching servers exist, let the user pick one default and optionally list secondary servers.
+Do **not** recommend adapters marked `disabled` in `## Adapter Registry` as defaults; list any disabled adapters separately and note that `/ticket-adapter` (or `/ticket-kit:ticket-adapter`) can re-enable them. If multiple matching servers exist, let the user pick one default and optionally list secondary servers.
 
 ### 3. Discover schema and confirm mapping
 
@@ -43,11 +44,12 @@ Confirm the proposed mapping and default project key via `ask_question` / `AskUs
 
 ### 4. Write the active user config file
 
-Overwrite the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path` — `${CLAUDE_PLUGIN_DATA}/ticket-config.md` / `~/.claude/ticket-kit/ticket-config.md`) as plain Markdown (NO YAML frontmatter) with:
+Overwrite the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path` — `${CLAUDE_PLUGIN_DATA}/ticket-config.md` / `~/.claude/ticket-kit/ticket-config.md`) as plain Markdown (NO YAML frontmatter), including `## Adapter Registry` (preserving any existing `disabled` statuses and user-custom adapter entries) and `## Adapter Settings`:
 - Selected default adapter and MCP server name(s)
+- `## Adapter Registry` table (`Adapter | Source | Status | Default | Instance / Notes`)
 - Default project key and discovered `kind` mapping table
 - `Dev Ready` vs `Clarify / Draft` queue states
-- For `custom-mcp`: exact capability-to-tool mapping and parameter names
+- For `custom-mcp` / custom adapters: exact capability-to-tool mapping and parameter names
 - Any confirmed tool quirks (for example, date offset `+1` day)
 
 ### 5. Offer workspace project profile (optional)

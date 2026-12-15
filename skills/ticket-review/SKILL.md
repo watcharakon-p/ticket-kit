@@ -19,7 +19,8 @@ Review tickets against [quality-criteria.md](../../core/quality-criteria.md) (3-
 - Read [../../rules/AGENTS.md](../../rules/AGENTS.md) if it is not already in context.
 - Read [quality-criteria.md](../../core/quality-criteria.md) and [canonical-ticket.md](../../core/canonical-ticket.md).
 - If `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`) exists in the workspace, apply its hierarchy, naming, and queue definitions.
-- If inspecting live tickets, load the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path` announced at session start: `${CLAUDE_PLUGIN_DATA}/ticket-config.md` / `~/.claude/ticket-kit/ticket-config.md`) and the active adapter's readback/search rules.
+- If inspecting live tickets, load the active user config file (`../../rules/ticket-config.md` in Antigravity, or the Claude Code `User config path` announced at session start: `${CLAUDE_PLUGIN_DATA}/ticket-config.md` / `~/.claude/ticket-kit/ticket-config.md`), resolve the active adapter (checking user-custom adapters dir before bundled `../../adapters/<name>.md`; user-custom wins on name match), and read its readback/search rules.
+- If the target adapter is marked `disabled` in `ticket-config.md`'s `## Adapter Registry`, **stop and do not invoke it**; inform the user and offer to re-enable it via `/ticket-adapter` (or `/ticket-kit:ticket-adapter`) or fall back to reviewing pasted draft text offline.
 
 ### 2. Inspect ticket data
 - Fetch full description, fields, links, tags, and comments (`recentComments`).

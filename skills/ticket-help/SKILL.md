@@ -18,6 +18,7 @@ Read [../../rules/AGENTS.md](../../rules/AGENTS.md) if it is not already in cont
 | User Wants To | Antigravity | Claude Code | Doc |
 | --- | --- | --- | --- |
 | Connect YouTrack, a custom MCP/API tool, or switch adapters | `/ticket-setup` | `/ticket-kit:ticket-setup` | [adapters/README.md](../../adapters/README.md) |
+| View, add, edit, disable/enable, or delete adapters | `/ticket-adapter` | `/ticket-kit:ticket-adapter` | [adapters/README.md](../../adapters/README.md) |
 | Create a new dev-ready ticket (story, change, task, or bug) | `/ticket-create` | `/ticket-kit:ticket-create` | [core/canonical-ticket.md](../../core/canonical-ticket.md) |
 | Check whether a draft, ticket ID, or queue is dev-ready (R1-R8) | `/ticket-review` | `/ticket-kit:ticket-review` | [core/quality-criteria.md](../../core/quality-criteria.md) |
 | Split a large story or break work into `[API]` and `[Front]` tasks | `/ticket-split` | `/ticket-kit:ticket-split` | — |

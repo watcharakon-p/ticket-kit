@@ -44,11 +44,16 @@ Precedence: `Project Profile > User Config > Tool Adapter > Core` (R1-R8 quality
 | Antigravity | Claude Code | Purpose |
 | --- | --- | --- |
 | `/ticket-setup` | `/ticket-kit:ticket-setup` | Detect connected MCP tools, pick a default adapter, discover schema, and optionally initialize `.agents/ticket-profile.md` (or `.claude/ticket-profile.md`). |
+| `/ticket-adapter` | `/ticket-kit:ticket-adapter` | View, add, edit, disable/enable, or delete adapters (both definitions and user config). |
 | `/ticket-create` | `/ticket-kit:ticket-create` | Investigate context/code, clarify gaps, draft a Canonical Ticket checked against R1-R8, preview, approve, and publish. |
 | `/ticket-review` | `/ticket-kit:ticket-review` | Audit a pasted draft, live ticket ID, or ticket queue against R1-R8 and INVEST with concrete fixes. |
 | `/ticket-split` | `/ticket-kit:ticket-split` | Break oversized epics/stories vertically or split multi-owner work into `[API]` / `[Front]` tasks with dependency links. |
 | `/ticket-help` | `/ticket-kit:ticket-help` | Explain commands, layering, and adapter options with copyable prompt examples. |
 
-## Adding a New Adapter
+## Managing & Adding Adapters
 
-See [adapters/README.md](adapters/README.md) to add an adapter file (for example, Jira or Linear) without editing `core/` or `skills/`.
+Run `/ticket-adapter` (or `/ticket-kit:ticket-adapter` in Claude Code) to view, add, edit, disable/enable, switch default, or delete adapters interactively.
+
+- Custom adapter definitions are saved persistently outside the plugin cache (`~/.gemini/config/ticket-kit/adapters/<name>.md` in Antigravity, or `${CLAUDE_PLUGIN_DATA}/adapters/<name>.md` / `~/.claude/ticket-kit/adapters/<name>.md` in Claude Code) using [adapters/adapter.template.md](adapters/adapter.template.md).
+- Adapters can be disabled/re-enabled non-destructively via `## Adapter Registry` in `ticket-config.md` without deleting their config (`markdown-only` is protected and always stays available).
+- See [adapters/README.md](adapters/README.md) to author a bundled adapter (for example, Jira or Linear) without editing `core/` or `skills/`.
