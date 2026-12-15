@@ -50,6 +50,31 @@ Precedence: `Project Profile > User Config > Tool Adapter > Core` (R1-R8 quality
 | `/ticket-split` | `/ticket-kit:ticket-split` | Break oversized epics/stories vertically or split multi-owner work into `[API]` / `[Front]` tasks with dependency links. |
 | `/ticket-help` | `/ticket-kit:ticket-help` | Explain commands, layering, and adapter options with copyable prompt examples. |
 
+## Creating Tickets Without a Codebase
+
+Reading a codebase is optional — **No-Codebase Mode** activates automatically when no code repository is open in the workspace (or when requested with `--no-codebase`). BA, PM, and QA can draft dev-ready tickets directly from:
+
+- **Spec & requirement documents:** `.md`, `.pdf`, `.docx`, `.xlsx`, or Notion/Wiki pages via MCP
+- **Screenshots & UI mockups:** `.png`, `.jpg`, `.webp`, or pasted images
+- **Figma designs:** inspected via Figma MCP when connected, or from exported frame screenshots + frame links
+
+Missing rules are clarified once (or marked `[TBD: ask <owner>]` under the R4 Queue Gate), and `Technical Notes for Dev` is omitted unless verified technical evidence is supplied — file paths, functions, and root causes are never guessed.
+
+Prompts work in any language (such as English or Thai; use `/ticket-kit:ticket-create` in Claude Code):
+
+- **Story / Requirement:**
+  ```text
+  /ticket-create Add an Export Excel button on the Order List filtered by date range, supporting up to 10,000 rows; when no orders match, disable the button and show "No orders to export".
+  ```
+- **From Spec / Mockup / Figma:**
+  ```text
+  /ticket-create --no-codebase Draft a dev-ready story from ./specs/order-export.md and this Figma link (https://figma.com/file/...). Clarify any missing error/empty states before publishing.
+  ```
+- **Bug Report (UI / UAT):**
+  ```text
+  /ticket-create Bug on UAT (Chrome): open Leave Approval -> click Approve on a request with a PDF attachment -> page stays stuck on loading instead of approving and showing a confirmation toast.
+  ```
+
 ## Managing & Adding Adapters
 
 Run `/ticket-adapter` (or `/ticket-kit:ticket-adapter` in Claude Code) to view, add, edit, disable/enable, switch default, or delete adapters interactively.

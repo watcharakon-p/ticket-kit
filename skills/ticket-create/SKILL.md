@@ -1,6 +1,6 @@
 ---
 name: ticket-create
-description: Create dev-ready tickets from requirements, bug reports, or code investigation. Enforces R1-R8 quality gates, clarifies gaps, previews fields and Markdown before approval, and publishes through the configured adapter (YouTrack, custom-mcp, or markdown-only). Use for /ticket-create or when drafting/opening tickets.
+description: Create dev-ready tickets with or without a codebase — from requirements, spec docs, screenshots/mockups, Figma designs, bug reports, or code investigation. Enforces R1-R8 quality gates, clarifies gaps, previews fields and Markdown before approval, and publishes through the configured adapter (YouTrack, custom-mcp, or markdown-only). Use for /ticket-create or when drafting/opening tickets.
 ---
 
 # Ticket Create
@@ -19,7 +19,12 @@ Draft dev-ready tickets using [canonical-ticket.md](../../core/canonical-ticket.
 5. Read [canonical-ticket.md](../../core/canonical-ticket.md), [quality-criteria.md](../../core/quality-criteria.md), and the active adapter file ([adapters/README.md](../../adapters/README.md)) from the plugin root (`../..`) or user-custom adapters directory.
 
 ### 2. Investigate before drafting
-- **Codebase (if present):** Read relevant files from the clean base branch before drafting. Record the evidence level (for example, `code read` vs `live UI reproduced`). Never guess symbols, API parameters, or root causes.
+- **Codebase Mode (when a code repo is present):** Read relevant files from the clean base branch before drafting. Record the evidence level (for example, `code read` vs `live UI reproduced`). Never guess symbols, API parameters, or root causes.
+- **No-Codebase Mode (auto-enabled when no code repo is in the workspace, or when requested via `--no-codebase` / "from spec/screenshot/Figma"):**
+  - **Spec & requirement docs (`.md`, `.pdf`, `.docx`, `.xlsx`, Notion/Wiki via MCP):** Read the supplied document or page directly; extract roles, business rules, formulas, validations, states (normal, loading, error, empty, unauthorized), and out-of-scope boundaries. Cite the document/section in `Supporting Context` / `References`.
+  - **Screenshots & UI mockups (`.png`, `.jpg`, `.webp`, pasted images):** Inspect visually to capture exact UI labels, fields, columns, buttons, states, or bug symptoms. Never invent rules not visible in the image (permissions, limits, formulas) — clarify in Step 3 or mark `[TBD: ask <owner>]`. If an image cannot be read, state that limitation explicitly.
+  - **Figma links / frames:** Inspect via connected Figma MCP/tools when available; if no Figma tool is connected, ask the user for exported frame screenshots or a brief summary of key states rather than guessing frame contents, and always keep the Figma link/frame name in `Supporting Context` / `References`.
+  - **No-codebase drafting rules:** Default to observable/business kinds (`story`, `epic`, `bug`, or standalone `change`) unless `task`/`subtask` is requested; record the exact evidence source (`spec doc`, `screenshot/mockup`, `Figma frame`, `live UI reproduced`, or `user report — no codebase inspected`); omit `Technical Notes for Dev` unless the user or spec explicitly provides verified technical facts (logs, HTTP status, API contract) — never guess file paths, functions, DB schemas, or code-level root causes.
 - **Tracker (if adapter supports search):** Run the adapter's `Discover` step on unfamiliar projects, search for duplicate or sibling tickets, read recent comments, and identify candidate parent tickets.
 
 ### 3. Clarify missing requirements once
@@ -29,7 +34,7 @@ Draft dev-ready tickets using [canonical-ticket.md](../../core/canonical-ticket.
 
 ### 4. Draft and self-check (R1-R8 + Queue Gate)
 1. Pick the matching template in [canonical-ticket.md](../../core/canonical-ticket.md) (`epic`, `story`, `change`, `task`, `subtask`, `bug`).
-2. Keep Objective, Scope, and Acceptance Criteria in plain language; isolate file paths, functions, and root causes in `Technical Notes for Dev` (only on `task`, `subtask`, `bug`, `change`).
+2. Keep Objective, Scope, and Acceptance Criteria in plain language; isolate file paths, functions, and root causes in `Technical Notes for Dev` (only on `task`, `subtask`, `bug`, `change` — in No-Codebase Mode, omit `Technical Notes for Dev` unless verified technical evidence was supplied by the user or spec).
 3. Evaluate the draft against the 3-line litmus test and R1-R8 in [quality-criteria.md](../../core/quality-criteria.md).
 4. **Enforce the Queue Gate (R4):** If blocking open questions remain, **do not** target a Ready/Open Dev queue. Offer two paths in the preview: (a) answer blockers before creating, or (b) create in the Clarify/Draft/BA queue waiting for answers.
 
