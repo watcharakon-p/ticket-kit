@@ -80,7 +80,7 @@ Prompts work in any language (such as English or Thai; use `/ticket-kit:ticket-c
   ```text
   /ticket-create Bug on UAT (Chrome): open Leave Approval -> click Approve on a request with a PDF attachment -> page stays stuck on loading instead of approving and showing a confirmation toast.
 
-  /ticket-create อยากเพิ่มปุ่ม Export Excel ที่หน้ารายการคำสั่งซื้อ กรองตามช่วงวันที่ได้ รองรับสูงสุด 10,000 แถว ถ้าไม่มีข้อมูลให้ปิดปุ่มและขึ้นข้อความ "ไม่มีรายการให้ส่งออก"
+  /ticket-create เจอบั๊กบน UAT (Chrome): เข้าหน้าอนุมัติใบลา -> กดอนุมัติรายการที่แนบไฟล์ PDF -> หน้าค้าง loading ไม่เปลี่ยนสถานะ คาดหวังว่าต้องอนุมัติสำเร็จและขึ้น toast ยืนยัน
   ```
 
 ## Managing & Adding Adapters
